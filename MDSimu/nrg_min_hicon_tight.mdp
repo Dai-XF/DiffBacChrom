@@ -1,0 +1,43 @@
+; --- Tight EM to relax newly enabled Hi-C bonds (no PBC, group) ---
+define                   = -DHIC -DPOSRES
+integrator               = steep
+emtol                    = 10.0
+emstep                   = 0.001
+nsteps                   = 8000
+
+
+; write outputs every 500 steps
+nstlog                   = 500
+nstenergy                = 500
+nstxout                  = 0
+nstvout                  = 0
+nstfout                  = 0
+nstxout-compressed       = 0
+
+
+; neighbor & cutoffs — match prod_md_init.mdp
+cutoff-scheme            = group
+ns_type                  = grid
+nstlist                  = 10
+pbc                      = no
+rlist                    = 2.2
+
+coulombtype              = cut-off
+coulomb-modifier         = none
+rcoulomb_switch          = 2.0
+rcoulomb                 = 2.2
+vdwtype                  = cut-off
+vdw-modifier             = none
+rvdw_switch              = 2.0
+rvdw                     = 2.2
+
+constraints              = none
+
+
+
+
+
+
+
+
+
